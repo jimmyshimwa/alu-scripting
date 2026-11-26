@@ -11,11 +11,12 @@ def top_ten(subreddit):
     Print None if the subreddit is not valid.
     """
     url = "https://www.reddit.com/r/{}/hot.json".format(subreddit)
-    response = requests.get(url, headers=HEADERS, params={"limit": 10},
-                            allow_redirects=False)
-    if response.status_code != 200:
+    try:
+        response = requests.get(url, headers=HEADERS, params={"limit": 10},
+                                allow_redirects=False)
+        children = response.json()["data"]["children"]
+    except Exception:
         print(None)
         return
-    children = response.json().get("data", {}).get("children", [])
-    for child in children:
+    for child in children[:10]:
         print(child.get("data", {}).get("title"))
